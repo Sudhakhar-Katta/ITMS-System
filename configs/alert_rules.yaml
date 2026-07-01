@@ -1,0 +1,13 @@
+alerts:
+  drowsiness:
+    threshold: 0.7
+    min_duration_ms: 1500
+    severity: high
+  lane_departure:
+    threshold: 0.6
+    min_duration_ms: 500
+    severity: medium
+  phone_usage:
+    threshold: 0.7
+    min_duration_ms: 1000
+    severity: high

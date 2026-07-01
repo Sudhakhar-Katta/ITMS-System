@@ -1,0 +1,66 @@
+name: itms-system
+
+services:
+  dashboard-backend:
+    build:
+      context: ../..
+      dockerfile: deployment/docker/Dockerfile.backend
+    container_name: itms-dashboard-backend
+    ports:
+      - "8000:8000"
+    environment:
+      PYTHONPATH: /app
+      ITMS_CONFIG_DIR: /app/configs
+      ITMS_LOG_DIR: /app/logs
+    volumes:
+      - ../../configs:/app/configs:ro
+      - ../../logs:/app/logs
+      - ../../dashboard/backend/database:/app/dashboard/backend/database
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8000/api/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+  dashboard-frontend:
+    build:
+      context: ../..
+      dockerfile: deployment/docker/Dockerfile.frontend
+    container_name: itms-dashboard-frontend
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_BASE_URL: http://127.0.0.1:8000
+      CHOKIDAR_USEPOLLING: "true"
+    volumes:
+      - ../../dashboard/frontend:/app
+      - frontend_node_modules:/app/node_modules
+    depends_on:
+      dashboard-backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  itms-runtime:
+    build:
+      context: ../..
+      dockerfile: deployment/docker/Dockerfile.jetson
+    container_name: itms-runtime
+    profiles:
+      - runtime
+    environment:
+      ITMS_CONFIG_DIR: /app/configs
+      ITMS_LOG_DIR: /app/logs
+    volumes:
+      - ../../configs:/app/configs:ro
+      - ../../models:/app/models:ro
+      - ../../logs:/app/logs
+      - ../../assets:/app/assets:ro
+    devices:
+      - /dev/video0:/dev/video0
+      - /dev/video1:/dev/video1
+    restart: unless-stopped
+
+volumes:
+  frontend_node_modules:

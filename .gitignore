@@ -1,0 +1,32 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Local data and generated artifacts
+datasets/raw/**
+datasets/processed/**
+models/**/*.pt
+models/**/*.onnx
+models/**/*.engine
+logs/**/*.log
+logs/**/*.csv
+logs/**/*.jsonl
+dashboard/backend/database/*.db
+
+# Keep scaffold placeholders visible
+!.gitkeep
+!datasets/raw/**/README.md
+!models/**/labels.txt
+!dashboard/backend/database/schema.sql
+
+# Frontend
+dashboard/frontend/node_modules/
+dashboard/frontend/dist/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

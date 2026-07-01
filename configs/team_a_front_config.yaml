@@ -1,0 +1,5 @@
+team_a_front:
+  enable_lane_detection: true
+  enable_drivable_area: true
+  enable_road_objects: true
+  enable_traffic_logic: true

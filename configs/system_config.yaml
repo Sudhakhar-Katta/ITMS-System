@@ -1,0 +1,6 @@
+system:
+  name: itms-system
+  mode: development
+  device: auto
+  target_fps: 30
+  log_level: INFO

@@ -1,0 +1,37 @@
+FROM nvcr.io/nvidia/l4t-pytorch:r35.2.1-pth2.0-py3
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    ITMS_CONFIG_DIR=/app/configs
+
+WORKDIR /app
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        bash \
+        curl \
+        ffmpeg \
+        libglib2.0-0 \
+        libgl1 \
+        libsm6 \
+        libxext6 \
+        libxrender1 \
+        python3-pip \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt /tmp/requirements.txt
+RUN python3 -m pip install --upgrade pip \
+    && python3 -m pip install -r /tmp/requirements.txt
+
+COPY configs /app/configs
+COPY src /app/src
+COPY scripts /app/scripts
+COPY deployment/docker/entrypoint.sh /usr/local/bin/itms-entrypoint
+
+RUN chmod +x /usr/local/bin/itms-entrypoint
+
+ENV PYTHONPATH=/app/src
+
+ENTRYPOINT ["itms-entrypoint"]
+CMD ["python3", "src/main.py"]

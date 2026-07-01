@@ -1,0 +1,26 @@
+.git
+.gitignore
+.pytest_cache
+__pycache__
+*.pyc
+.venv
+venv
+
+# Large local artifacts should be mounted or downloaded separately.
+datasets/raw
+datasets/processed
+models/**/*.pt
+models/**/*.onnx
+models/**/*.engine
+logs
+assets/demo_videos
+
+# Frontend build/dependency output
+dashboard/frontend/node_modules
+dashboard/frontend/dist
+
+# Local editor and OS files
+.vscode
+.idea
+.DS_Store
+Thumbs.db

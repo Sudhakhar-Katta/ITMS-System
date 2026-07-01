@@ -1,0 +1,9 @@
+models:
+  team_a:
+    road_yolo: models/team_a/road_yolo/road_yolov8n.onnx
+    lane: models/team_a/lane/lane_model.onnx
+    drivable_area: models/team_a/drivable_area/drivable_seg.onnx
+  team_b:
+    face: models/team_b/face/face_detector.onnx
+    eye_state: models/team_b/eye_state/eye_state.onnx
+    driver_yolo: models/team_b/driver_yolo/driver_yolov8n.onnx

@@ -1,0 +1,5 @@
+team_b_cabin:
+  enable_face_detection: true
+  enable_eye_state: true
+  enable_head_pose: true
+  enable_driver_actions: true
